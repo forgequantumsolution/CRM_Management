@@ -41,6 +41,8 @@ export const PERMISSION_MATRIX = {
   mom: CRUD,
   assistant: ['view'],
   'card-scanner': CRUD,
+  leads: CRUD, customers: CRUD, projects: CRUD, surveys: CRUD, quotations: [...CRUD, 'approve'], partners: CRUD, referrals: CRUD,
+  installations: CRUD, warranties: [...CRUD, 'approve', 'certify'], approvals: [...CRUD, 'approve'], plants: CRUD, om: [...CRUD, 'assign'],
   users: ['view', 'create', 'edit', 'delete'],
   roles: ['view', 'create', 'edit', 'delete'],
   settings: ['view', 'edit'],
@@ -58,6 +60,8 @@ export const RESOURCE_MODULE = { 'form-responses': 'forms' }
 export const OWNER_KEYS = {
   employees: 'name', attendance: 'employee', 'beat-planning': 'agent', tasks: 'assignee', visits: 'agent', clients: 'owner',
   expenses: 'employee', tickets: ['raisedBy', 'assignee'], meetings: 'host', mom: 'attendees', 'card-scanner': 'scannedBy', visitors: 'host', campaigns: 'team',
+  leads: 'assignee', customers: 'accountOwner', projects: 'owner', surveys: 'surveyor', quotations: 'owner', partners: 'owner', referrals: 'owner',
+  installations: 'installer', warranties: 'requestedBy', approvals: 'requestedBy', plants: null, om: 'technician',
   forms: null, knowledge: null,
 }
 
@@ -81,12 +85,16 @@ export const SYSTEM_ROLES = [
       'beat-planning': 'all', tasks: 'all', tickets: ['view', 'create', 'edit', 'approve', 'assign', 'verify', 'certify', 'export'], visits: ['view', 'create', 'edit', 'export'], clients: ['view', 'create', 'edit', 'export'],
       campaigns: ['view', 'export'], forms: ['view', 'create', 'edit'], expenses: ['view', 'approve', 'export'], visitors: ['view', 'create'],
       knowledge: ['view'], meetings: 'all', mom: 'all', assistant: 'all', 'card-scanner': ['view', 'create'],
+      leads: 'all', customers: 'all', projects: 'all', surveys: 'all', quotations: 'all', partners: 'all', referrals: 'all',
+      installations: 'all', warranties: ['view', 'create', 'edit', 'approve', 'export'], approvals: ['view', 'approve', 'export'], plants: 'all', om: 'all',
     }) },
   { id: 'R-4', name: 'Field Agent', scope: 'own', color: '#10b981', description: 'Works in the field: attendance, visits, leads, claims and tasks of their own.',
     permissions: grant({
       dashboard: 'all', attendance: ['view', 'create'], 'beat-planning': ['view'], tasks: ['view', 'edit'], tickets: ['view', 'create'], visits: ['view', 'create', 'edit'],
       clients: ['view', 'create', 'edit'], expenses: ['view', 'create', 'edit'], forms: ['view'], knowledge: ['view'], meetings: ['view', 'create'],
       mom: ['view'], assistant: 'all', 'card-scanner': ['view', 'create'], visitors: ['view'],
+      leads: ['view', 'create', 'edit'], customers: ['view', 'create', 'edit'], projects: ['view', 'create', 'edit'], surveys: ['view', 'create', 'edit'],
+      quotations: ['view', 'create', 'edit'], referrals: ['view', 'create'], om: ['view'], plants: ['view'],
     }) },
   { id: 'R-5', name: 'Finance', scope: 'all', home: 'expenses', color: '#0ea5e9', description: 'Reviews, approves and reimburses expense claims; financial reports.',
     permissions: grant({ dashboard: 'all', reports: 'all', employees: ['view'], expenses: ['view', 'edit', 'approve', 'export'], campaigns: ['view', 'export'], tickets: ['view', 'export'], audit: ['view'] }) },

@@ -20,7 +20,7 @@ export default {
     { key: 'status', label: 'Status', type: 'status' },
   ],
   filters: [
-    { key: 'department', label: 'Department', options: ['Sales', 'Service', 'Marketing', 'Operations'] },
+    { key: 'department', label: 'Department', options: ['Sales', 'Projects', 'Service', 'Operations', 'Marketing'] },
     { key: 'status', label: 'Status', options: ['Active', 'On Leave', 'Inactive'] },
   ],
   form: { sections: [
@@ -35,8 +35,8 @@ export default {
       { name: 'photo', label: 'Profile photo', type: 'file', accept: 'image/*' },
     ] },
     { title: 'Employment', description: 'Role, reporting line and working hours.', fields: [
-      { name: 'role', label: 'Designation', type: 'select', required: true, options: ['Sales Executive', 'Area Manager', 'Regional Manager', 'Field Technician', 'Merchandiser', 'Delivery Associate'] },
-      { name: 'department', label: 'Department', type: 'select', required: true, options: ['Sales', 'Service', 'Marketing', 'Operations'] },
+      { name: 'role', label: 'Designation', type: 'select', required: true, options: ['Sales Executive', 'Area Manager', 'Regional Manager', 'Site Surveyor', 'Installation Lead', 'O&M Technician', 'Project Manager', 'Channel Partner Manager'] },
+      { name: 'department', label: 'Department', type: 'select', required: true, options: ['Sales', 'Projects', 'Service', 'Operations', 'Marketing'] },
       { name: 'region', label: 'Region / territory', type: 'text', required: true, placeholder: 'e.g. Mumbai West' },
       { name: 'manager', label: 'Reporting manager', type: 'select', optionsFrom: 'employees' },
       { name: 'joiningDate', label: 'Joining date', type: 'date', required: true, default: 'today' },

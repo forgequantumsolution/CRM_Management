@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Segmented } from 'antd'
-import { Columns3, Table2 } from 'lucide-react'
+import { CalendarDays, Columns3, Table2 } from 'lucide-react'
 import KanbanBoard from '../../../components/app/KanbanBoard'
+import CalendarView from '../../../components/app/CalendarView'
 import { awaitsAction } from '../../../lib/workflow'
 import { matches } from '../../../lib/metrics'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
@@ -85,14 +86,20 @@ export default function ModuleList() {
         </div>
       )}
 
-      {(queues || config.board) && (
+      {(queues || config.board || config.calendar) && (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           {queues ? <Segmented value={queue} onChange={setQueue} options={queues.map((q) => ({ value: q.key, label: <span className="px-1">{q.label}<span className={`ml-1.5 rounded-full px-1.5 text-[11px] ${q.key === 'mine' && q.count ? 'bg-gold-500 text-ink-900' : 'opacity-60'}`}>{q.count}</span></span> }))} /> : <span />}
-          {config.board && <Segmented value={view} onChange={setView} options={[{ value: 'table', label: <span className="flex items-center gap-1.5 px-1"><Table2 className="size-4" />Table</span> }, { value: 'board', label: <span className="flex items-center gap-1.5 px-1"><Columns3 className="size-4" />Board</span> }]} />}
+          {(config.board || config.calendar) && <Segmented value={view} onChange={setView} options={[
+            { value: 'table', label: <span className="flex items-center gap-1.5 px-1"><Table2 className="size-4" />Table</span> },
+            config.board && { value: 'board', label: <span className="flex items-center gap-1.5 px-1"><Columns3 className="size-4" />Board</span> },
+            config.calendar && { value: 'calendar', label: <span className="flex items-center gap-1.5 px-1"><CalendarDays className="size-4" />Calendar</span> },
+          ].filter(Boolean)} />}
         </div>
       )}
 
-      {view === 'board' && config.board ? (
+      {view === 'calendar' && config.calendar ? (
+        <div className="mt-3"><CalendarView rows={shown} calendar={config.calendar} onOpen={(r) => navigate(`/app/${slug}/${r.id}`)} /></div>
+      ) : view === 'board' && config.board ? (
         <div className="mt-3"><KanbanBoard slug={slug} rows={shown} columns={config.board.columns} groupBy={config.board.groupBy} titleKey={config.titleKey} /></div>
       ) : (
       <div className={queues || config.board ? 'mt-3' : 'mt-4'}>

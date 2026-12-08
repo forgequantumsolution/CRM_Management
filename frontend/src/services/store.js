@@ -4,7 +4,7 @@
  */
 import { SEED } from '../data/seed'
 
-const KEY = 'ffp_db_v5' // bump when seed data shape changes
+const KEY = 'ffp_db_v7' // bump when seed data shape changes
 const listeners = new Set()
 
 let db = load()

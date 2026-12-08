@@ -35,7 +35,7 @@ export default {
   filters: [
     { key: 'status', label: 'Status', options: ['Pending Approval', 'Approved', 'Assigned', 'In Progress', 'On Hold', 'Resolved', 'Reopened', 'Verified', 'Closed', 'Rejected', 'Cancelled'] },
     { key: 'priority', label: 'Priority', options: PRIORITIES },
-    { key: 'category', label: 'Category', options: ['Electrical', 'Plumbing', 'HVAC', 'IT / Network', 'Equipment', 'Vehicle', 'Civil / Building', 'Housekeeping', 'Other'] },
+    { key: 'category', label: 'Category', options: ['Inverter', 'Solar Panels', 'Battery', 'Cabling & Wiring', 'Mounting Structure', 'Monitoring', 'Electrical', 'Civil / Roof', 'Vehicle', 'Other'] },
   ],
   board: { groupBy: 'status', columns: ['Pending Approval', 'Approved', 'Assigned', 'In Progress', 'On Hold', 'Reopened', 'Resolved', 'Verified', 'Closed'] },
   queues: [
@@ -49,7 +49,7 @@ export default {
   form: { sections: [
     { title: 'Issue', description: 'What is wrong and how urgent is it?', fields: [
       { name: 'title', label: 'Issue summary', type: 'text', required: true, span: 'full', placeholder: 'e.g. AC not cooling in conference room' },
-      { name: 'category', label: 'Category', type: 'select', required: true, options: ['Electrical', 'Plumbing', 'HVAC', 'IT / Network', 'Equipment', 'Vehicle', 'Civil / Building', 'Housekeeping', 'Other'] },
+      { name: 'category', label: 'Category', type: 'select', required: true, options: ['Inverter', 'Solar Panels', 'Battery', 'Cabling & Wiring', 'Mounting Structure', 'Monitoring', 'Electrical', 'Civil / Roof', 'Vehicle', 'Other'] },
       { name: 'type', label: 'Request type', type: 'select', required: true, default: 'Breakdown', options: ['Breakdown', 'Preventive Maintenance', 'Installation', 'Inspection', 'Service Request'] },
       { name: 'priority', label: 'Priority', type: 'radio', required: true, default: 'Medium', options: PRIORITIES, help: 'SLA: Critical 4h · High 24h · Medium 3 days · Low 7 days' },
       { name: 'description', label: 'Describe the problem', type: 'textarea', required: true, rows: 3, minLength: 10 },

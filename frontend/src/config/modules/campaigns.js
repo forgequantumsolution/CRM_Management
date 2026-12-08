@@ -30,7 +30,7 @@ export default {
     { title: 'Campaign', fields: [
       { name: 'name', label: 'Campaign name', type: 'text', required: true },
       { name: 'type', label: 'Type', type: 'select', required: true, options: ['Discount Scheme', 'Display Contest', 'Sampling', 'Product Launch', 'Loyalty', 'Awareness'] },
-      { name: 'channel', label: 'Channel', type: 'select', options: ['Retail', 'Distributor', 'Pharmacy', 'Modern Trade', 'All'], required: true },
+      { name: 'channel', label: 'Channel', type: 'select', options: ['Residential', 'Commercial', 'Channel Partner', 'Society', 'All'], required: true },
       { name: 'status', label: 'Status', type: 'select', options: ['Draft', 'Scheduled', 'Active', 'Paused', 'Completed'], default: 'Draft', required: true },
       { name: 'objective', label: 'Objective', type: 'textarea', rows: 2, required: true },
       { name: 'offerDetails', label: 'Offer / scheme details', type: 'textarea', rows: 3 },

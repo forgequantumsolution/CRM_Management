@@ -31,7 +31,7 @@ export default {
     ] },
     { title: 'Access', fields: [
       { name: 'visibleTo', label: 'Visible to', type: 'multiselect', options: ['All', 'Sales', 'Service', 'Marketing', 'Managers'], default: ['All'], required: true },
-      { name: 'tags', label: 'Tags', type: 'multiselect', options: ['Products', 'Pricing', 'Pharma', 'FMCG', 'POS', 'Sales', 'Onboarding'] },
+      { name: 'tags', label: 'Tags', type: 'multiselect', options: ['Products', 'Pricing', 'Panels', 'Inverters', 'Net Metering', 'Installation', 'Safety', 'Warranty', 'Subsidy', 'Case Study', 'Onboarding'] },
       { name: 'availableOffline', label: 'Available offline', type: 'switch', default: true, description: 'Download to agents’ phones automatically' },
       { name: 'expiresOn', label: 'Expires on', type: 'date', help: 'Hidden from agents after this date' },
     ] },

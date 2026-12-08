@@ -1,0 +1,63 @@
+export default {
+  entity: 'Site Survey', idPrefix: 'SRV', subtitle: 'Site visits that check roof, shading, bills and technical feasibility before a quote is made.', primaryAction: 'Schedule Survey',
+  titleKey: 'customer', subtitleKey: 'siteAddress', statusKey: 'status',
+  stats: [
+    { label: 'Scheduled / In progress', icon: 'CalendarClock', where: { status: ['Scheduled', 'In Progress'] } },
+    { label: 'Completed', icon: 'CircleCheck', where: { status: 'Completed' } },
+    { label: 'Feasible', icon: 'BadgeCheck', where: { feasibility: 'Feasible' } },
+    { label: 'Awaiting Technical Approval', icon: 'Hourglass', where: { technicalApproval: 'Pending' } },
+  ],
+  charts: [
+    { title: 'Surveys by feasibility', type: 'pie', groupBy: 'feasibility' },
+    { title: 'Surveys by roof type', type: 'bar', groupBy: 'roofType' },
+  ],
+  columns: [
+    { key: 'id', label: 'Survey ID', type: 'muted', sortable: true },
+    { key: 'customer', label: 'Customer', type: 'bold' },
+    { key: 'city', label: 'City' },
+    { key: 'roofType', label: 'Roof' },
+    { key: 'proposedKw', label: 'Proposed kW', type: 'number', align: 'right' },
+    { key: 'feasibility', label: 'Feasibility', type: 'status' },
+    { key: 'technicalApproval', label: 'Tech. approval', type: 'status' },
+    { key: 'surveyor', label: 'Surveyor', type: 'avatar' },
+    { key: 'status', label: 'Status', type: 'status' },
+  ],
+  filters: [
+    { key: 'status', label: 'Status', options: ['Scheduled', 'In Progress', 'Completed'] },
+    { key: 'feasibility', label: 'Feasibility', options: ['Feasible', 'Conditionally feasible', 'Not feasible'] },
+    { key: 'technicalApproval', label: 'Technical approval', options: ['Pending', 'Approved', 'Rejected', 'Not required'] },
+  ],
+  actions: [
+    { label: 'Start survey', icon: 'Play', set: { status: 'In Progress' }, when: { status: 'Scheduled' } },
+    { label: 'Mark completed', icon: 'CircleCheck', set: { status: 'Completed' }, when: { status: 'In Progress' } },
+    { label: 'Approve technically', icon: 'ShieldCheck', set: { technicalApproval: 'Approved' }, when: { technicalApproval: 'Pending' }, variant: 'outline' },
+  ],
+  form: { sections: [
+    { title: 'Site', fields: [
+      { name: 'customer', label: 'Customer', type: 'select', optionsFrom: 'customers', required: true },
+      { name: 'project', label: 'Linked project', type: 'select', optionsFrom: 'projects' },
+      { name: 'siteAddress', label: 'Site address', type: 'textarea', rows: 2, required: true, span: 'full' },
+      { name: 'city', label: 'City', type: 'text', required: true },
+      { name: 'location', label: 'GPS location', type: 'location' },
+      { name: 'roofType', label: 'Roof type', type: 'select', required: true, options: ['RCC', 'Tin shed', 'Metal sheet', 'Ground mount', 'Carport'] },
+      { name: 'availableAreaSqft', label: 'Available area (sq ft)', type: 'number', min: 0 },
+    ] },
+    { title: 'Technical assessment', fields: [
+      { name: 'avgMonthlyBill', label: 'Average monthly bill', type: 'currency', min: 0 },
+      { name: 'shadowAnalysis', label: 'Shadow analysis', type: 'select', options: ['None', 'Minor', 'Moderate', 'Severe'] },
+      { name: 'proposedKw', label: 'Proposed system (kW)', type: 'number', min: 0, unit: 'kW' },
+      { name: 'panelConfig', label: 'Solar panel configuration', type: 'text' },
+      { name: 'inverterConfig', label: 'Inverter configuration', type: 'text' },
+      { name: 'feasibility', label: 'Technical feasibility', type: 'radio', required: true, options: ['Feasible', 'Conditionally feasible', 'Not feasible'], default: 'Feasible', span: 'full' },
+      { name: 'technicalApproval', label: 'Technical approval', type: 'select', options: ['Pending', 'Approved', 'Rejected', 'Not required'], default: 'Pending' },
+      { name: 'surveyNotes', label: 'Remarks', type: 'textarea', rows: 3, span: 'full' },
+      { name: 'sitePhotos', label: 'Site photographs', type: 'file', accept: 'image/*', multiple: true },
+      { name: 'reportUpload', label: 'Survey report', type: 'file', accept: '.pdf,.doc,.docx' },
+    ] },
+    { title: 'Visit', fields: [
+      { name: 'surveyor', label: 'Surveyor', type: 'select', optionsFrom: 'employees', required: true, default: 'currentUser' },
+      { name: 'visitDate', label: 'Visit date', type: 'date', required: true },
+      { name: 'status', label: 'Status', type: 'select', required: true, options: ['Scheduled', 'In Progress', 'Completed'], default: 'Scheduled' },
+    ] },
+  ] },
+}

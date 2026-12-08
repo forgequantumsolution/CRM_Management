@@ -1,0 +1,61 @@
+export default {
+  entity: 'Installation', idPrefix: 'INS', subtitle: 'Execution after order confirmation: materials, installation progress, quality checks, commissioning and handover.', primaryAction: 'Create Installation Job',
+  titleKey: 'project', subtitleKey: 'customer', statusKey: 'status',
+  stats: [
+    { label: 'In Progress', icon: 'HardHat', where: { status: ['Material Dispatched', 'Installation In Progress'] } },
+    { label: 'Inspection Pending', icon: 'Hourglass', where: { status: 'Inspection Pending' } },
+    { label: 'Delayed', icon: 'AlarmClock', where: { status: 'Delayed' } },
+    { label: 'Commissioned / Handed Over', icon: 'CircleCheck', where: { status: ['Commissioned', 'Handed Over'] } },
+  ],
+  charts: [
+    { title: 'Installations by status', type: 'bar', groupBy: 'status' },
+    { title: 'Installations by city', type: 'pie', groupBy: 'city' },
+  ],
+  columns: [
+    { key: 'id', label: 'Job ID', type: 'muted', sortable: true },
+    { key: 'project', label: 'Project', type: 'bold' },
+    { key: 'customer', label: 'Customer' },
+    { key: 'city', label: 'City' },
+    { key: 'capacityKw', label: 'kW', type: 'number', align: 'right' },
+    { key: 'progress', label: 'Progress', type: 'progress' },
+    { key: 'installer', label: 'Installer', type: 'avatar' },
+    { key: 'status', label: 'Status', type: 'status' },
+  ],
+  filters: [
+    { key: 'status', label: 'Status', options: ['Material Dispatched', 'Installation In Progress', 'Inspection Pending', 'Commissioned', 'Handed Over', 'Delayed'] },
+    { key: 'city', label: 'City', options: ['Mumbai', 'Pune', 'Thane', 'Navi Mumbai', 'Nashik'] },
+  ],
+  board: { groupBy: 'status', columns: ['Material Dispatched', 'Installation In Progress', 'Inspection Pending', 'Commissioned', 'Handed Over', 'Delayed'] },
+  actions: [
+    { label: 'Start installation', icon: 'Play', set: { status: 'Installation In Progress' }, when: { status: 'Material Dispatched' } },
+    { label: 'Send for inspection', icon: 'ShieldCheck', set: { status: 'Inspection Pending', progress: 95 }, when: { status: 'Installation In Progress' }, variant: 'outline' },
+    { label: 'Mark commissioned', icon: 'CircleCheck', set: { status: 'Commissioned', progress: 100, qualityCheck: 'Pass' }, when: { status: 'Inspection Pending' }, note: 'Commissioned — request warranty certificate next' },
+    { label: 'Hand over to customer', icon: 'Handshake', set: { status: 'Handed Over', handoverDone: true }, when: { status: 'Commissioned' } },
+  ],
+  form: { sections: [
+    { title: 'Job', fields: [
+      { name: 'project', label: 'Project', type: 'select', optionsFrom: 'projects', required: true },
+      { name: 'customer', label: 'Customer', type: 'select', optionsFrom: 'customers', required: true },
+      { name: 'city', label: 'Site city', type: 'text', required: true },
+      { name: 'capacityKw', label: 'System size (kW)', type: 'number', min: 1, unit: 'kW' },
+      { name: 'installer', label: 'Installation lead', type: 'select', optionsFrom: 'employees', required: true, default: 'currentUser' },
+      { name: 'team', label: 'Installation team', type: 'text', placeholder: 'e.g. Team A' },
+    ] },
+    { title: 'Schedule & progress', fields: [
+      { name: 'startDate', label: 'Start date', type: 'date' },
+      { name: 'expectedEnd', label: 'Expected completion', type: 'date' },
+      { name: 'progress', label: 'Progress', type: 'percent', min: 0, max: 100 },
+      { name: 'status', label: 'Status', type: 'select', required: true, default: 'Material Dispatched', options: ['Material Dispatched', 'Installation In Progress', 'Inspection Pending', 'Commissioned', 'Handed Over', 'Delayed'] },
+      { name: 'delayReason', label: 'Delay reason', type: 'textarea', rows: 2, showIf: { field: 'status', equals: 'Delayed' } },
+    ] },
+    { title: 'Execution & commissioning', fields: [
+      { name: 'panelsInstalled', label: 'Panels installed', type: 'number', min: 0 },
+      { name: 'inverterSerials', label: 'Inverter serial numbers', type: 'textarea', rows: 2 },
+      { name: 'sitePhotos', label: 'Site photographs', type: 'file', accept: 'image/*', multiple: true },
+      { name: 'qualityCheck', label: 'Technical inspection / QC', type: 'radio', options: ['Pending', 'Pass', 'Fail'], default: 'Pending' },
+      { name: 'commissionedOn', label: 'Commissioned on', type: 'date' },
+      { name: 'commissioningReport', label: 'Commissioning report', type: 'file', accept: '.pdf' },
+      { name: 'handoverDone', label: 'Handed over to customer', type: 'switch' },
+    ] },
+  ] },
+}

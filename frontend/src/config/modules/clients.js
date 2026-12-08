@@ -31,7 +31,7 @@ export default {
     { title: 'Company', fields: [
       { name: 'type', label: 'Record type', type: 'radio', options: ['Lead', 'Customer'], default: 'Lead', required: true, span: 'full' },
       { name: 'company', label: 'Company name', type: 'text', required: true },
-      { name: 'industry', label: 'Industry', type: 'select', options: ['Retail', 'FMCG', 'Pharma', 'Distribution', 'Manufacturing', 'Telecom', 'BFSI', 'Real Estate', 'Other'] },
+      { name: 'industry', label: 'Industry', type: 'select', options: ['Residential', 'Commercial', 'Industrial', 'Institutional', 'Government', 'Agriculture', 'Other'] },
       { name: 'website', label: 'Website', type: 'url', placeholder: 'www.example.com' },
       { name: 'gstin', label: 'GSTIN', type: 'text', pattern: '^$|^[0-9A-Z]{15}$', patternMessage: 'GSTIN must be 15 characters' },
       { name: 'address', label: 'Address', type: 'textarea', rows: 2 },
@@ -52,7 +52,7 @@ export default {
       { name: 'expectedClose', label: 'Expected close date', type: 'date' },
       { name: 'owner', label: 'Owner', type: 'select', optionsFrom: 'employees', required: true, default: 'currentUser' },
       { name: 'lostReason', label: 'Lost reason', type: 'select', options: ['Price too high', 'Chose competitor', 'No budget', 'No response', 'Not a fit'], required: true, showIf: { field: 'stage', equals: 'Lost' } },
-      { name: 'tags', label: 'Tags', type: 'multiselect', options: ['Hot', 'Key Account', 'Enterprise', 'Distributor', 'Retailer', 'Government'] },
+      { name: 'tags', label: 'Tags', type: 'multiselect', options: ['Hot', 'Key Account', 'Enterprise', 'Channel Partner', 'Subsidy Eligible', 'Net Metering', 'Government'] },
       { name: 'notes', label: 'Notes', type: 'textarea', rows: 3 },
     ] },
   ] },

@@ -32,7 +32,7 @@ export default {
   form: { sections: [
     { title: 'Task', fields: [
       { name: 'title', label: 'Task title', type: 'text', required: true, span: 'full', placeholder: 'e.g. Install POS unit at Kiran Foods' },
-      { name: 'type', label: 'Task type', type: 'select', required: true, options: ['Installation', 'Delivery', 'Collection', 'Audit', 'Demo', 'Repair', 'Follow-up', 'Other'] },
+      { name: 'type', label: 'Task type', type: 'select', required: true, options: ['Site Survey', 'Installation', 'Commissioning', 'Documentation', 'Collection', 'O&M Visit', 'Repair', 'Follow-up', 'Delivery', 'Other'] },
       { name: 'client', label: 'Client', type: 'select', optionsFrom: 'clients' },
       { name: 'description', label: 'Description', type: 'textarea', rows: 3 },
     ] },

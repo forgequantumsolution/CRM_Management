@@ -36,7 +36,7 @@ export default {
       { name: 'saveAs', label: 'Save as', type: 'radio', options: ['Contact', 'Lead'], default: 'Lead', required: true },
       { name: 'scannedBy', label: 'Scanned by', type: 'select', optionsFrom: 'employees', default: 'currentUser' },
       { name: 'scanDate', label: 'Scan date', type: 'date', default: 'today' },
-      { name: 'metAt', label: 'Met at', type: 'text', placeholder: 'e.g. Pharma Expo 2026' },
+      { name: 'metAt', label: 'Met at', type: 'text', placeholder: 'e.g. Solar Expo 2026' },
       { name: 'notes', label: 'Notes', type: 'textarea', rows: 2 },
     ] },
   ] },

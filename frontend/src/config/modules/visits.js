@@ -25,7 +25,7 @@ export default {
       { name: 'client', label: 'Client', type: 'select', optionsFrom: 'clients', required: true },
       { name: 'contactPerson', label: 'Person met', type: 'text' },
       { name: 'agent', label: 'Field agent', type: 'select', optionsFrom: 'employees', required: true, default: 'currentUser' },
-      { name: 'purpose', label: 'Purpose', type: 'select', required: true, options: ['Order Collection', 'Product Demo', 'Negotiation', 'Installation', 'Follow-up', 'Complaint', 'Payment Collection'] },
+      { name: 'purpose', label: 'Purpose', type: 'select', required: true, options: ['Site Survey', 'Product Demo', 'Proposal Discussion', 'Installation Check', 'Follow-up', 'Complaint', 'Payment Collection'] },
       { name: 'visitDate', label: 'Visit date', type: 'date', required: true, default: 'today' },
       { name: 'visitTime', label: 'Check-in time', type: 'time', default: 'now' },
     ] },
