@@ -58,7 +58,7 @@ export const SIDEBAR_GROUPS = [
   { label: 'Overview', slugs: ['dashboard', 'reports', 'employees'] },
   { label: 'Field Operations', slugs: ['tracking', 'attendance', 'beat-planning', 'tasks', 'tickets', 'visits'] },
   { label: 'Sales & CRM', slugs: ['clients', 'campaigns', 'forms', 'expenses'] },
-  { label: 'Collaboration & AI', slugs: ['visitors', 'knowledge', 'meetings', 'mom', 'assistant', 'card-scanner'] },
+  { label: 'Collaboration & AI', slugs: ['visitors', 'knowledge', 'meetings', 'mom', 'card-scanner'] },
   { label: 'Administration', slugs: ['users', 'roles', 'settings', 'audit'], admin: true },
 ]
 

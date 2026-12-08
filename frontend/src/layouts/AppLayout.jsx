@@ -4,6 +4,7 @@ import { Badge as AntBadge, Button, Drawer, Layout, Menu, Modal, Tag } from 'ant
 import { Bell, LogOut, Menu as MenuIcon, PanelLeft, PanelLeftClose, RotateCcw, Shield, UserRoundCog } from 'lucide-react'
 import RoleTag from '../components/app/RoleTag'
 import GlobalSearch from '../components/app/GlobalSearch'
+import AssistantPanel from '../components/app/AssistantPanel'
 import { Avatar, Dropdown, Logo } from '../components/ui'
 import { DEMO_PASSWORD, useAuth } from '../context/AuthContext'
 import { useUI } from '../context/UIContext'
@@ -140,6 +141,7 @@ export default function AppLayout() {
         <Content className="px-4 py-4 sm:px-5 lg:px-6 lg:py-5">
           <div key={pathname} className="mx-auto max-w-[1600px] animate-fade-up"><Outlet /></div>
         </Content>
+        <AssistantPanel />
       </Layout>
     </Layout>
   )

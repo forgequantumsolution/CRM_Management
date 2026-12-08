@@ -24,3 +24,27 @@ dist-ssr
 *.sw?
 
 .env
+
+# Build and tool caches
+.vite
+.cache
+*.tsbuildinfo
+.eslintcache
+coverage
+.nyc_output
+.turbo
+.parcel-cache
+
+# Environment files (keep the template)
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Local tool settings
+.claude/settings.local.json
