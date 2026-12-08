@@ -1,0 +1,94 @@
+/* Layer order: antd sits between Tailwind's base reset and utilities, so utility classes win over antd defaults. */
+@layer theme, base, antd, components, utilities;
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-gold-50: #fdf9ec;
+  --color-gold-100: #faf0cc;
+  --color-gold-200: #f4df95;
+  --color-gold-300: #ecc95b;
+  --color-gold-400: #e2b53a;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b8901f;
+  --color-gold-700: #92701b;
+  --color-gold-800: #785a1c;
+  --color-gold-900: #664b1c;
+
+  --color-ink-950: #050505;
+  --color-ink-900: #0a0a0a;
+  --color-ink-800: #141414;
+  --color-ink-700: #1f1f1f;
+  --color-ink-600: #2a2a2a;
+  --color-ink-500: #3a3a3a;
+
+  --animate-marquee: marquee 30s linear infinite;
+  --animate-fade-up: fade-up 0.7s ease-out both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-ink-900 font-sans antialiased; }
+}
+
+/* Links inherit text colour by default (antd colours every <a> globally); use the `link` utility for text links. */
+@layer components {
+  a { color: inherit; }
+}
+@utility link {
+  color: #92701b;
+  font-weight: 500;
+  &:hover { color: #d4af37; text-decoration: underline; text-underline-offset: 3px; }
+}
+
+@utility gold-gradient {
+  background-image: linear-gradient(135deg, #f4df95 0%, #d4af37 45%, #92701b 100%);
+}
+@utility gold-text {
+  background-image: linear-gradient(135deg, #f4df95 0%, #d4af37 50%, #b8901f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility gold-glow {
+  box-shadow: 0 10px 30px -10px rgb(212 175 55 / 0.6);
+}
+
+/* Small antd refinements that tokens don't cover */
+.ant-table-wrapper .ant-table-thead > tr > th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.ant-table-wrapper .ant-table-column-sorter { color: rgb(236 201 91 / 0.6); }
+.ant-menu-dark .ant-menu-item-group-title { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; padding: 4px 20px 3px !important; }
+.ant-menu-dark .ant-menu-item-group:first-child .ant-menu-item-group-title { padding-top: 4px !important; }
+.ant-form-item .ant-form-item-label > label { font-weight: 500; }
+.ant-upload-wrapper .ant-upload-drag:hover { border-color: #d4af37 !important; }
+
+/* ---- Map pins (Leaflet divIcon) ---- */
+.ffp-pin { background: none; border: 0; }
+.ffp-pin-wrap { position: relative; width: 40px; height: 48px; display: grid; place-items: start center; }
+.ffp-pin-body {
+  width: 36px; height: 36px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  display: grid; place-items: center; border: 2.5px solid #fff; box-shadow: 0 6px 14px -4px rgb(0 0 0 / 0.45); transition: transform .2s;
+}
+.ffp-pin-body span { transform: rotate(45deg); color: #fff; font: 700 11px/1 Inter, sans-serif; }
+.ffp-pin-wrap.is-selected .ffp-pin-body { border-color: #d4af37; box-shadow: 0 0 0 4px rgb(212 175 55 / 0.35), 0 8px 18px -4px rgb(0 0 0 / 0.5); transform: rotate(-45deg) scale(1.15); }
+.ffp-pin-pulse { position: absolute; top: 6px; width: 28px; height: 28px; border-radius: 9999px; opacity: .45; animation: ffp-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes ffp-ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+.leaflet-container { font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+.leaflet-tooltip { border-radius: 8px; font-weight: 500; }
+
+/* Hide scrollbars but keep scrolling (sidebar menu on short screens) */
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
+/* Tailwind preflight sets img { max-width: 100%; height: auto } which breaks Leaflet tiles */
+.leaflet-container img { max-width: none !important; max-height: none !important; }
